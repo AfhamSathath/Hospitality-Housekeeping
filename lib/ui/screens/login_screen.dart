@@ -41,7 +41,7 @@ class _LoginScreenState extends State<LoginScreen> {
         children: [
           // Soft top hospitality gradient backdrop
           Container(
-            height: 290,
+            height: 345,
             decoration: const BoxDecoration(
               gradient: AppTheme.heroGradient,
               borderRadius: BorderRadius.vertical(bottom: Radius.circular(36)),

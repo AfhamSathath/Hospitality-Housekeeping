@@ -1,0 +1,77 @@
+{
+  "statusFirst": {
+    "http": 200,
+    "eventId": "EVT-0002",
+    "version": 2
+  },
+  "statusReplay": {
+    "http": 200,
+    "idempotentReplay": true
+  },
+  "issueFirst": {
+    "http": 201,
+    "issueRef": "ISS-2026-0002"
+  },
+  "issueReplay": {
+    "http": 200,
+    "idempotentReplay": true
+  },
+  "conflictCheck": {
+    "http": 409,
+    "error": "VERSION_CONFLICT",
+    "serverVersion": 3
+  },
+  "processedActionIds": [
+    "demo-101-start",
+    "demo-iss-101"
+  ],
+  "events": [
+    {
+      "eventId": "EVT-0001",
+      "type": "LOGIN",
+      "timestamp": "2026-12-21T10:40:15.352Z",
+      "staffId": "staff-maria",
+      "role": "housekeeper"
+    },
+    {
+      "eventId": "EVT-0002",
+      "type": "ROOM_STATUS_UPDATED",
+      "timestamp": "2026-12-21T10:40:15.360Z",
+      "actionId": "demo-101-start",
+      "roomId": "101",
+      "staffId": "staff-maria",
+      "status": "Cleaning",
+      "version": 2
+    },
+    {
+      "eventId": "EVT-0003",
+      "type": "ISSUE_CREATED",
+      "timestamp": "2026-12-21T10:40:15.372Z",
+      "actionId": "demo-iss-101",
+      "issueRef": "ISS-2026-0002",
+      "roomId": "101",
+      "staffId": "staff-maria",
+      "category": "Linens",
+      "hasAttachment": false
+    },
+    {
+      "eventId": "EVT-0004",
+      "type": "FIXTURE_VERSION_BUMP",
+      "timestamp": "2026-12-21T10:40:15.375Z",
+      "roomId": "101",
+      "newVersion": 3,
+      "status": "Ready"
+    },
+    {
+      "eventId": "EVT-0005",
+      "type": "STATUS_CONFLICT",
+      "timestamp": "2026-12-21T10:40:15.377Z",
+      "actionId": "demo-stale-409",
+      "roomId": "101",
+      "staffId": "staff-maria",
+      "expectedVersion": 2,
+      "currentVersion": 3,
+      "requestedStatus": "Ready"
+    }
+  ]
+}

@@ -417,7 +417,22 @@ curl -X POST http://localhost:3000/__fixture/bump-version -H "Content-Type: appl
 
 # Simulate 1 temporary server error (503) — retry succeeds with no duplicate
 curl -X POST http://localhost:3000/__fixture/fault -H "Content-Type: application/json" \
-  -d '{"networkFailRemaining":1}'</pre>
+  -d '{"networkFailRemaining":1}'
+
+# Simulate 1 expired session error (401) — sync pauses safely without losing queue
+curl -X POST http://localhost:3000/__fixture/fault -H "Content-Type: application/json" \
+  -d '{"force401Next":true}'</pre>
+
+  <h3>Live Server State Evidence (Idempotency &amp; 409 Conflict Proof)</h3>
+  <p>Captured directly from <code>GET /__fixture/state</code> after replaying duplicate <code>actionId</code>s and sending a stale version update:</p>
+  <pre>{
+  "statusFirst":   { "http": 200, "eventId": "EVT-0002", "version": 2 },
+  "statusReplay":  { "http": 200, "idempotentReplay": true },   // No duplicate event!
+  "issueFirst":    { "http": 201, "issueRef": "ISS-2026-0002" },
+  "issueReplay":   { "http": 200, "idempotentReplay": true },   // No duplicate event!
+  "conflictCheck": { "http": 409, "error": "VERSION_CONFLICT", "serverVersion": 3 },
+  "processedActionIds": ["demo-101-start", "demo-iss-101"]
+}</pre>
 
   <!-- PAGE 4: TEST RESULTS & HONEST NOTES -->
   <div class="page-break"></div>
@@ -508,6 +523,7 @@ curl -X POST http://localhost:3000/__fixture/fault -H "Content-Type: application
       <tr><td>Android APK File</td><td><code>build/app/outputs/flutter-apk/app-debug.apk</code></td><td><span class="badge-pass">Ready</span></td></tr>
       <tr><td>Local Mock REST API</td><td><code>mock_api/server.js</code> &amp; <code>mock_api/seed.json</code></td><td><span class="badge-pass">Ready</span></td></tr>
       <tr><td>All 5 App Screenshots</td><td><code>docs/screenshots/01_login.png</code> to <code>05_sync_queue.png</code></td><td><span class="badge-pass">Included</span></td></tr>
+      <tr><td>Server Event Log Evidence</td><td><code>docs/screenshots/fixture_state_evidence.json</code></td><td><span class="badge-pass">Included</span></td></tr>
       <tr><td>3&ndash;5 Minute Demo Video</td><td>Follow steps in <code>docs/DEMO_SCRIPT.md</code></td><td><span class="badge-warn">Record Manually</span></td></tr>
     </tbody>
   </table>
@@ -517,7 +533,8 @@ curl -X POST http://localhost:3000/__fixture/fault -H "Content-Type: application
     <li><strong>Sample Data Only:</strong> All staff names, rooms, and issues are fictional. No real hotel or guest data is used.</li>
     <li><strong>Photos:</strong> Selected photos send validated file details (name, type, size) so local testing stays fast and reliable.</li>
     <li><strong>Storage:</strong> This prototype uses <code>SharedPreferences</code> for local storage. A live production app would use encrypted local database storage (such as SQLite/Drift) and secure token storage.</li>
-    <li><strong>Pending Manual Checks:</strong> Recording the 3&ndash;5 minute demo video, testing on a real physical phone over Wi-Fi, and doing a TalkBack accessibility check.</li>
+    <li><strong>Denied Photo Permission Test:</strong> Verified automatically in test <code>AC-03</code> (<code>flutter test</code>). On a real phone or emulator, you can also deny Photos permission in Android App Info; the app still lets staff send a text-only issue without crashing.</li>
+    <li><strong>Pending Manual Checks:</strong> Recording the 3&ndash;5 minute demo video, attaching <code>app-debug.apk</code> separately (since <code>build/</code> is in <code>.gitignore</code>), testing on a real phone over Wi-Fi, and doing a TalkBack accessibility check.</li>
   </ul>
 
   <div class="box box-gold avoid-break">
