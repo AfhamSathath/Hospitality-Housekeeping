@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hospitality Housekeeping Companion — Project Report</title>
+<style>
+  :root {
+    --primary: #0b5d56;
+    --primary-dark: #08423d;
+    --primary-tint: #eaf4f2;
+    --gold: #b58a4a;
+    --ink: #0f172a;
+    --muted: #52606d;
+    --border: #dfe6ec;
+    --soft: #f6f8f9;
+    --pass-bg: #eefaf2;
+    --pass-fg: #15803d;
+    --warn-bg: #fff8e7;
+    --warn-fg: #b45309;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--ink);
+    background: #fff;
+    font-size: 9pt;
+    line-height: 1.42;
+  }
+
+  @page {
+    size: A4;
+    margin: 10mm 12mm 11mm 12mm;
+  }
+
+  .page-break { page-break-before: always; }
+  .avoid-break { page-break-inside: avoid; }
+
+  .cover {
+    background: linear-gradient(135deg, #08423d 0%, #0b5d56 60%, #137a70 100%);
+    color: #fff;
+    padding: 24px 28px 20px;
+    border-radius: 14px;
+    margin-bottom: 12px;
+  }
+  .cover .tag {
+    font-size: 8.2pt;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #f6d9a3;
+    margin-bottom: 10px;
+  }
+  .cover h1 {
+    font-size: 25pt;
+    margin: 0 0 8px;
+    letter-spacing: -0.4px;
+    line-height: 1.15;
+  }
+  .cover p {
+    color: rgba(255,255,255,0.9);
+    font-size: 10.8pt;
+    margin: 0 0 20px;
+  }
+  .cover-info {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    border-top: 1px solid rgba(255,255,255,0.22);
+    padding-top: 14px;
+    font-size: 8.8pt;
+  }
+  .cover-info span {
+    display: block;
+    font-size: 7.4pt;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: rgba(255,255,255,0.68);
+  }
+  .cover-info strong { color: #fff; }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 14px 0 18px;
+  }
+  .stat {
+    background: var(--soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px;
+    text-align: center;
+  }
+  .stat .big { font-size: 15.5pt; font-weight: 800; color: var(--primary); }
+  .stat .small { font-size: 7.8pt; color: var(--muted); font-weight: 700; margin-top: 2px; }
+
+  h2 {
+    font-size: 13pt;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin: 18px 0 8px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid var(--primary-tint);
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  h2 .num {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    font-size: 8.2pt;
+    padding: 2px 7px;
+    border-radius: 6px;
+    margin-right: 7px;
+    vertical-align: 1px;
+  }
+  h3 { font-size: 10.2pt; margin: 12px 0 4px; color: var(--ink); }
+  p { margin: 5px 0 8px; }
+  ul { margin: 4px 0 8px; padding-left: 18px; }
+  li { margin-bottom: 4px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 14px;
+    font-size: 8.6pt;
+  }
+  th {
+    background: var(--primary);
+    color: #fff;
+    text-align: left;
+    padding: 7px 9px;
+    font-size: 8.1pt;
+  }
+  td {
+    border: 1px solid var(--border);
+    padding: 6.5px 9px;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #fafcfd; }
+
+  code {
+    font-family: Consolas, Menlo, monospace;
+    font-size: 8.2pt;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 4px;
+  }
+  pre {
+    background: #f6f8fa;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--primary);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-family: Consolas, Menlo, monospace;
+    font-size: 7.6pt;
+    line-height: 1.38;
+    white-space: pre-wrap;
+    margin: 5px 0 9px;
+    page-break-inside: avoid;
+  }
+
+  .badge-pass {
+    display: inline-block;
+    background: var(--pass-bg);
+    color: var(--pass-fg);
+    border: 1px solid #bbf7d0;
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 7.7pt;
+    font-weight: 700;
+  }
+  .badge-warn {
+    display: inline-block;
+    background: var(--warn-bg);
+    color: var(--warn-fg);
+    border: 1px solid #fde68a;
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 7.7pt;
+    font-weight: 700;
+  }
+
+  .shot-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 8px 0 10px;
+  }
+  .shot-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 8px auto 10px;
+    max-width: 68%;
+  }
+  .shot-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 7px;
+    background: #fafcfd;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+  .shot-card img {
+    max-height: 310px;
+    width: auto;
+    max-width: 100%;
+    border-radius: 7px;
+    border: 1px solid #cbd5e1;
+    display: block;
+    margin: 0 auto 6px;
+  }
+  .shot-card .title {
+    font-weight: 700;
+    font-size: 8.8pt;
+    color: var(--primary-dark);
+    margin-bottom: 2px;
+  }
+  .shot-card .desc {
+    font-size: 7.9pt;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+
+  .box {
+    background: var(--primary-tint);
+    border: 1px solid #c6e2dc;
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin: 10px 0;
+    font-size: 8.9pt;
+  }
+  .box-gold {
+    background: #fdf9f2;
+    border-color: #eadcc2;
+    border-left-color: var(--gold);
+  }
+</style>
+</head>
+<body>
+
+  <!-- PAGE 1: COVER + SIMPLE OVERVIEW -->
+  <div class="cover">
+    <div class="tag">Neirah Tech Solution &bull; APP-03 Project Report</div>
+    <h1>Hospitality Housekeeping Companion</h1>
+    <p>A simple, clear report about the mobile app built for hotel housekeeping staff to manage daily rooms, report issues, and stay safe when the internet goes offline.</p>
+    <div class="cover-info">
+      <div><span>GitHub Repository</span><strong>github.com/AfhamSathath/Hospitality-Housekeeping</strong></div>
+      <div><span>Report Date</span><strong>21 December 2026</strong></div>
+      <div><span>Mobile App</span><strong>Flutter 3.41.9 (Light Theme Only)</strong></div>
+      <div><span>Local Server</span><strong>Node.js v24.14.0 (No extra installs)</strong></div>
+    </div>
+  </div>
+
+  <div class="stats avoid-break">
+    <div class="stat"><div class="big">5</div><div class="small">App Screens Shown</div></div>
+    <div class="stat"><div class="big">7 / 7</div><div class="small">API Tests Passed</div></div>
+    <div class="stat"><div class="big">7 / 7</div><div class="small">App Tests Passed</div></div>
+    <div class="stat"><div class="big">0</div><div class="small">Code Errors</div></div>
+  </div>
+
+  <h2><span class="num">1</span>About This Project</h2>
+  <p>
+    Hotel cleaning teams need an easy phone app to see which rooms to clean, update room progress,
+    and report problems (like a leaking tap or missing towel). Even if Wi-Fi stops working, the app
+    must keep the staff's work safe and send it later without losing anything or creating duplicates.
+  </p>
+  <p>
+    This app connects live to a local REST API server running on <code>http://localhost:3000</code>
+    (Android emulator uses <code>http://10.0.2.2:3000</code>). It uses a clean, modern
+    <strong>light-only</strong> design with emerald-teal and soft gold colors so it is easy to read in bright hotel rooms.
+  </p>
+
+  <h2><span class="num">2</span>Main Features Built</h2>
+  <ul>
+    <li><strong>Safe Staff Login:</strong> Each staff member signs in and sees <strong>only their own assigned rooms</strong>. Other staff members' rooms stay hidden.</li>
+    <li><strong>Clear Room Status Flow:</strong> Rooms move in order: <code>Pending &rarr; Cleaning &rarr; Ready &rarr; Inspected</code>. Staff can start and finish cleaning. Only an authorized <strong>Inspector</strong> can mark a room <code>Inspected</code>.</li>
+    <li><strong>Issue Reporting with Optional Photo:</strong> Staff can choose a category, write notes, and optionally attach a photo. Photo permission is asked <strong>only</strong> when the user taps "Attach Photo". If permission is denied, the staff can still send a text-only report.</li>
+    <li><strong>Live Sync &amp; Automatic Offline Mode:</strong> The app checks the server every 5 seconds. If the server stops, the app saves updates safely in a local queue (labeled <em>Pending Sync</em>, never <em>Confirmed</em>). When the server comes back, it sends them automatically.</li>
+    <li><strong>No Duplicate Updates:</strong> Every saved action has a unique ID (<code>actionId</code>). Even if the app retries after a network error, the server saves it only once.</li>
+    <li><strong>Conflict Protection (HTTP 409):</strong> If someone else updates a room on the server first, the app stops the old update instead of overwriting it. It asks the user to refresh and review the latest room state.</li>
+    <li><strong>Privacy on Logout:</strong> Signing out clears all saved rooms and queued actions from the phone so the next user starts completely clean.</li>
+  </ul>
+
+  <h2><span class="num">3</span>Simple App Flow</h2>
+  <p>
+    <strong>Login Screen</strong> &rarr; <strong>Assigned Rooms</strong> (filters, search, progress bar)
+    &rarr; <strong>Room Detail</strong> (status buttons &amp; issues) &rarr; <strong>Report Issue</strong> form.
+    Staff can also open the <strong>Sync Queue</strong> from the top bar anytime to check pending or completed updates.
+  </p>
+
+  <!-- PAGE 2: ALL 5 REAL APP SCREENSHOTS -->
+  <div class="page-break"></div>
+
+  <h2><span class="num">4</span>All Application Screenshots (Pixel 5 Emulator)</h2>
+  <p>These screenshots were captured directly from the running Android app (<code>app-debug.apk</code>) connected to the live Node.js server.</p>
+
+  <div class="shot-grid-3">
+    <div class="shot-card">
+      <img src="screenshots/01_login.png" alt="Login Screen" />
+      <div class="title">1. Login Screen</div>
+      <div class="desc">Clean sign-in form with emerald header. Staff enter username and password to open only their own rooms.</div>
+    </div>
+    <div class="shot-card">
+      <img src="screenshots/02_rooms.png" alt="Assigned Rooms Screen" />
+      <div class="title">2. Assigned Rooms</div>
+      <div class="desc">Shows live sync dot, shift progress bar, search box, status &amp; priority filters, and Maria's room cards.</div>
+    </div>
+    <div class="shot-card">
+      <img src="screenshots/03_room_detail.png" alt="Room Detail Screen" />
+      <div class="title">3. Room Detail</div>
+      <div class="desc">Shows the 4-step status bar, room info, Mark Ready button, Report an Issue button, and confirmed issue ref.</div>
+    </div>
+  </div>
+
+  <div class="shot-grid-2">
+    <div class="shot-card">
+      <img src="screenshots/04_issue_report.png" alt="Issue Report Screen" />
+      <div class="title">4. Report Issue Form</div>
+      <div class="desc">Pick a category icon, write notes, and optionally attach a photo. Permission is asked only when needed.</div>
+    </div>
+    <div class="shot-card">
+      <img src="screenshots/05_sync_queue.png" alt="Sync Queue Screen" />
+      <div class="title">5. Offline Sync Queue</div>
+      <div class="desc">Shows online/offline status, pending updates, conflicts, and a Sync button. Empty when all updates are saved.</div>
+    </div>
+  </div>
+
+  <div class="box">
+    <strong>Note on Screenshots:</strong> Demo simulation buttons and the top-right settings icon on Login were removed so the app looks and works like a real hotel staff app.
+  </div>
+
+  <!-- PAGE 3: ACCOUNTS, API & HOW TO RUN -->
+  <div class="page-break"></div>
+
+  <h2><span class="num">5</span>Sample Accounts &amp; Test Rooms</h2>
+  <p>Password for all test accounts: <code>password123</code></p>
+  <table class="avoid-break">
+    <thead>
+      <tr>
+        <th>Username</th>
+        <th>Name</th>
+        <th>Role</th>
+        <th>Assigned Rooms</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>maria.santos</code></td>
+        <td>Maria Santos</td>
+        <td>Housekeeper</td>
+        <td>Room <code>101</code> (High, Pending), Room <code>204</code> (Urgent, Cleaning), Room <code>305</code> (Normal, Ready)</td>
+      </tr>
+      <tr>
+        <td><code>david.chen</code></td>
+        <td>David Chen</td>
+        <td>Housekeeper</td>
+        <td>Room <code>412</code> (High, Pending), Room <code>508</code> (Low, Inspected)</td>
+      </tr>
+      <tr>
+        <td><code>elena.ross</code></td>
+        <td>Elena Ross</td>
+        <td>Inspector</td>
+        <td>Can view all rooms and mark <code>Ready</code> rooms as <code>Inspected</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">6</span>API Endpoints Used by the App</h2>
+  <table class="avoid-break">
+    <thead>
+      <tr>
+        <th style="width:13%">Method</th>
+        <th style="width:27%">Path</th>
+        <th style="width:60%">What It Does (Simple Explanation)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>GET</code></td><td><code>/health</code></td><td>Checks if the server is online. Used every 5 seconds for live sync.</td></tr>
+      <tr><td><code>POST</code></td><td><code>/auth/login</code></td><td>Checks username &amp; password and gives a login token.</td></tr>
+      <tr><td><code>POST</code></td><td><code>/auth/logout</code></td><td>Ends the user's session on the server.</td></tr>
+      <tr><td><code>GET</code></td><td><code>/me/rooms</code></td><td>Gets only the rooms assigned to the signed-in user.</td></tr>
+      <tr><td><code>GET</code></td><td><code>/rooms/:id</code></td><td>Gets one room's details. Blocks access (<code>403</code>) to other staff's rooms.</td></tr>
+      <tr><td><code>PATCH</code></td><td><code>/rooms/:id/status</code></td><td>Changes room status. Checks version (<code>409</code> conflict) and <code>actionId</code> (no duplicates).</td></tr>
+      <tr><td><code>POST</code></td><td><code>/issues</code></td><td>Saves a new issue and returns a server reference like <code>ISS-2026-0002</code>.</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">7</span>How to Run &amp; Test the Project</h2>
+  <pre># 1. Start the local mock server (runs on port 3000)
+node mock_api/server.js
+
+# 2. Run API automated tests (7 tests)
+node mock_api/test_api.js
+
+# 3. Check Flutter code and run app tests (7 tests)
+flutter analyze
+flutter test
+
+# 4. Build and install the Android APK
+flutter build apk --debug
+adb install -r build/app/outputs/flutter-apk/app-debug.apk</pre>
+
+  <h3>How to Trigger Failure Scenarios for Demo</h3>
+  <pre># Reset all rooms and issues back to the starting data
+curl -X POST http://localhost:3000/__fixture/reset
+
+# Simulate a newer server version on Room 101 (creates a 409 conflict)
+curl -X POST http://localhost:3000/__fixture/bump-version -H "Content-Type: application/json" \
+  -d '{"roomId":"101","status":"Cleaning"}'
+
+# Simulate 1 temporary server error (503) — retry succeeds with no duplicate
+curl -X POST http://localhost:3000/__fixture/fault -H "Content-Type: application/json" \
+  -d '{"networkFailRemaining":1}'</pre>
+
+  <!-- PAGE 4: TEST RESULTS & HONEST NOTES -->
+  <div class="page-break"></div>
+
+  <h2><span class="num">8</span>Test Results (Simple Evidence Table)</h2>
+  <table class="avoid-break">
+    <thead>
+      <tr>
+        <th style="width:9%">Test ID</th>
+        <th style="width:20%">Setup</th>
+        <th style="width:25%">What Was Tested</th>
+        <th style="width:23%">Expected Result</th>
+        <th style="width:15%">Actual Result</th>
+        <th style="width:8%">Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>AC-01</strong></td>
+        <td>Maria logged in, offline</td>
+        <td>Queue status change &amp; issue, restart app, reconnect, retry same ID</td>
+        <td>Data survives restart, saves once each, gets issue ref, no duplicates</td>
+        <td>1 status event, 1 issue event, ref given</td>
+        <td><span class="badge-pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td><strong>AC-02</strong></td>
+        <td>Room 101 at version 1</td>
+        <td>Change server to version 2, then send old version 1 update</td>
+        <td>Server returns <code>409</code>, app stops update and shows refresh choice</td>
+        <td>Conflict shown, no overwrite</td>
+        <td><span class="badge-pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td><strong>AC-03</strong></td>
+        <td>Photo permission denied</td>
+        <td>Try attaching photo, submit text-only issue, test bad file type &amp; big file</td>
+        <td>App does not crash, text-only saves, bad files are blocked</td>
+        <td>Text-only saved, bad files rejected</td>
+        <td><span class="badge-pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td><strong>AC-04</strong></td>
+        <td>Maria &amp; David accounts</td>
+        <td>Check Maria's rooms, logout, login as David</td>
+        <td>Maria sees 101, 204, 305 only; logout clears data; David sees 412, 508 only</td>
+        <td>Data cleared &amp; fully separated</td>
+        <td><span class="badge-pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td><strong>API-503</strong></td>
+        <td>1 network error injected</td>
+        <td>Update Room 101, then retry with same <code>actionId</code></td>
+        <td>First try waits to retry; second try succeeds once</td>
+        <td>Succeeded with 1 event</td>
+        <td><span class="badge-pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td><strong>ROLE-01</strong></td>
+        <td>Staff vs Inspector</td>
+        <td>Try to mark Room 305 as <code>Inspected</code></td>
+        <td>Staff blocked (<code>403</code>); Inspector allowed (<code>200</code>)</td>
+        <td>Role rule worked properly</td>
+        <td><span class="badge-pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td><strong>UI-01</strong></td>
+        <td>App opened fresh</td>
+        <td>Sign in as Maria from Login screen</td>
+        <td>Shows Maria's 3 rooms, hides David's 2 rooms, no demo buttons</td>
+        <td>All UI checks passed</td>
+        <td><span class="badge-pass">PASS</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">9</span>Deliverables Status</h2>
+  <table class="avoid-break">
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Where to Find It</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Source Code (GitHub)</td><td><code>https://github.com/AfhamSathath/Hospitality-Housekeeping</code></td><td><span class="badge-pass">Pushed</span></td></tr>
+      <tr><td>Android APK File</td><td><code>build/app/outputs/flutter-apk/app-debug.apk</code></td><td><span class="badge-pass">Ready</span></td></tr>
+      <tr><td>Local Mock REST API</td><td><code>mock_api/server.js</code> &amp; <code>mock_api/seed.json</code></td><td><span class="badge-pass">Ready</span></td></tr>
+      <tr><td>All 5 App Screenshots</td><td><code>docs/screenshots/01_login.png</code> to <code>05_sync_queue.png</code></td><td><span class="badge-pass">Included</span></td></tr>
+      <tr><td>3&ndash;5 Minute Demo Video</td><td>Follow steps in <code>docs/DEMO_SCRIPT.md</code></td><td><span class="badge-warn">Record Manually</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">10</span>Assumptions, Limits &amp; AI Disclosure</h2>
+  <ul>
+    <li><strong>Sample Data Only:</strong> All staff names, rooms, and issues are fictional. No real hotel or guest data is used.</li>
+    <li><strong>Photos:</strong> Selected photos send validated file details (name, type, size) so local testing stays fast and reliable.</li>
+    <li><strong>Storage:</strong> This prototype uses <code>SharedPreferences</code> for local storage. A live production app would use encrypted local database storage (such as SQLite/Drift) and secure token storage.</li>
+    <li><strong>Pending Manual Checks:</strong> Recording the 3&ndash;5 minute demo video, testing on a real physical phone over Wi-Fi, and doing a TalkBack accessibility check.</li>
+  </ul>
+
+  <div class="box box-gold avoid-break">
+    <strong>AI Tool Disclosure:</strong> An AI coding assistant helped create the project structure, Flutter screens,
+    Node.js mock server, automated tests, and documentation. All code, tests, screenshots, and the Android APK
+    were checked and run locally before preparing this report.
+  </div>
+
+</body>
+</html>

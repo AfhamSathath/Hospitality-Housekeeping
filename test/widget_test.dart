@@ -224,13 +224,12 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Assigned Rooms'), findsOneWidget);
-      expect(find.text('Room 101'), findsOneWidget);
+      final vList = find.byType(Scrollable).first;
+      await tester.scrollUntilVisible(find.text('Room 204'), 200, scrollable: vList);
       expect(find.text('Room 204'), findsOneWidget);
-      await tester.scrollUntilVisible(
-        find.text('Room 305'),
-        200,
-        scrollable: find.byType(Scrollable).first,
-      );
+      await tester.scrollUntilVisible(find.text('Room 101'), 200, scrollable: vList);
+      expect(find.text('Room 101'), findsOneWidget);
+      await tester.scrollUntilVisible(find.text('Room 305'), 200, scrollable: vList);
       expect(find.text('Room 305'), findsOneWidget);
       // David's rooms must NOT be visible
       expect(find.text('Room 412'), findsNothing);
