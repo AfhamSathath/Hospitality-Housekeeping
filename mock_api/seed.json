@@ -1,0 +1,109 @@
+{
+  "users": [
+    {
+      "staffId": "staff-maria",
+      "username": "maria.santos",
+      "password": "password123",
+      "name": "Maria Santos",
+      "role": "housekeeper",
+      "shift": "Morning (07:00–15:00)"
+    },
+    {
+      "staffId": "staff-david",
+      "username": "david.chen",
+      "password": "password123",
+      "name": "David Chen",
+      "role": "housekeeper",
+      "shift": "Morning (07:00–15:00)"
+    },
+    {
+      "staffId": "inspector-elena",
+      "username": "elena.ross",
+      "password": "password123",
+      "name": "Elena Ross",
+      "role": "inspector",
+      "shift": "Day (08:00–16:00)"
+    }
+  ],
+  "rooms": [
+    {
+      "roomId": "101",
+      "floor": 1,
+      "type": "Deluxe King",
+      "priority": "High",
+      "status": "Pending",
+      "version": 1,
+      "assignedStaffId": "staff-maria",
+      "checkoutAt": "2026-12-21T09:30:00Z",
+      "updatedAt": "2026-12-21T09:35:00Z",
+      "updatedBy": "system",
+      "notes": "VIP early check-in requested for 13:00."
+    },
+    {
+      "roomId": "204",
+      "floor": 2,
+      "type": "Executive Suite",
+      "priority": "Urgent",
+      "status": "Cleaning",
+      "version": 2,
+      "assignedStaffId": "staff-maria",
+      "checkoutAt": "2026-12-21T08:45:00Z",
+      "updatedAt": "2026-12-21T10:15:00Z",
+      "updatedBy": "staff-maria",
+      "notes": "Deep clean bathroom and restock minibar."
+    },
+    {
+      "roomId": "305",
+      "floor": 3,
+      "type": "Standard Twin",
+      "priority": "Normal",
+      "status": "Ready",
+      "version": 3,
+      "assignedStaffId": "staff-maria",
+      "checkoutAt": "2026-12-21T08:00:00Z",
+      "updatedAt": "2026-12-21T10:50:00Z",
+      "updatedBy": "staff-maria",
+      "notes": "Ready for supervisor inspection."
+    },
+    {
+      "roomId": "412",
+      "floor": 4,
+      "type": "Corner King",
+      "priority": "High",
+      "status": "Pending",
+      "version": 1,
+      "assignedStaffId": "staff-david",
+      "checkoutAt": "2026-12-21T10:00:00Z",
+      "updatedAt": "2026-12-21T10:05:00Z",
+      "updatedBy": "system",
+      "notes": "Replace pillowcases and check coffee maker."
+    },
+    {
+      "roomId": "508",
+      "floor": 5,
+      "type": "Standard Queen",
+      "priority": "Low",
+      "status": "Inspected",
+      "version": 4,
+      "assignedStaffId": "staff-david",
+      "checkoutAt": "2026-12-21T07:30:00Z",
+      "updatedAt": "2026-12-21T11:00:00Z",
+      "updatedBy": "inspector-elena",
+      "notes": "Passed final inspection."
+    }
+  ],
+  "issues": [
+    {
+      "issueRef": "ISS-2026-0001",
+      "actionId": "seed-issue-1",
+      "roomId": "204",
+      "staffId": "staff-maria",
+      "category": "Plumbing",
+      "notes": "Slow drain observed in master shower during pre-check.",
+      "attachment": null,
+      "status": "Confirmed",
+      "createdAt": "2026-12-21T10:18:00Z",
+      "confirmedAt": "2026-12-21T10:18:00Z"
+    }
+  ]
+}
